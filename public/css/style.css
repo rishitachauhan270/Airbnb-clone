@@ -113,3 +113,96 @@ body{
     padding-left:0 ;
     padding-right: 0;
 }
+
+/* map */
+#map{
+    height: 400px;
+    width: 80vh;
+}
+
+
+/* ================= FILTERS ================= */
+
+#filters {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
+}
+
+/* Main filter container */
+#filterCollapse {
+    flex: 1;
+    min-width: 0;
+}
+
+#filterCollapse .filters-list {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+/* Individual filters */
+.filter {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #222222;
+    opacity: 0.7;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.filter:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+
+.filter p {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+/* Tax switch */
+.tax-switch {
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin: 0;
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 991px) {
+    #filters {
+        display: block;
+    }
+
+    #filterCollapse .filters-list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        justify-content: unset;
+        gap: 1rem;
+    }
+
+    .filter {
+        margin: 0.5rem 0;
+    }
+
+    .tax-switch {
+        grid-column: 1 / -1;
+        margin: 1rem 0;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 576px) {
+    #filterCollapse .filters-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+

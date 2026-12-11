@@ -5,11 +5,30 @@
    <div class="col-8 offset-2">
    <br> 
    <h3>Create a new Listing</h3>
-   <form method="POST" action="/listings" novalidate class="needs-validation">
+   <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
     <div class="mb-3">
       <label for="title" class="form-label">Title </label>
       <input name="listing[title]" placeholder="Add a catchy title" type="text" class="form-control" required />
       <div class="valid-feedback">Title looks valid!</div>
+    </div>
+
+    <div class="mb-3">
+    <label for="category" class="form-label">
+        Choose a Category
+    </label>
+
+    <select name="listing[category]" id="category" class="form-select" required>
+        <option value="">Select a category</option>
+        <option value="mountains">Mountains</option>
+        <option value="arctic">Arctic</option>
+        <option value="farms">Farms</option>
+        <option value="trending">Trending</option>
+        <option value="rooms">Rooms</option>
+        <option value="iconic cities">Iconic Cities</option>
+        <option value="castles">Castles</option>
+        <option value="amazing pools">Amazing Pools</option>
+        <option value="camping">Camping</option>
+    </select>
     </div>
     
     
@@ -19,10 +38,10 @@
        <div class="invalid-feedback">Description should be valid.</div>
     </div>
     
-
     <div class="mb-3">
-       <label for="image" class="form-label">Image Link </label>
-       <input name="listing[image]" placeholder="Enter image URL/Link" type="text" class="form-control" />
+       <label for="image" class="form-label">Upload Image</label>
+       <input name="listing[image]" type="file" class="form-control" />
+       required
     </div>
     
     <div class="row">
