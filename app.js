@@ -100,9 +100,9 @@ app.use((req,res,next) => {
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// app.get("/", (req, res) => {
-//     res.send("Hi i am the root");
-// });
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 
 app.use("/listings", listingsrouter)
 app.use("/listings/:id/reviews", reviewsrouter)

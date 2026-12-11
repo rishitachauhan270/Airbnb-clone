@@ -139,7 +139,8 @@
                                                     <p class="card-text">
                                                         <%= review.rating %> Stars
                                                     </p>
-
+                                                    
+                                                    <% if (currUser && review.author._id.equals(currUser._id)) { %>
                                                     <form class="mb-3" method="POST"
                                                         action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
 
@@ -148,6 +149,7 @@
                                                         </button>
 
                                                     </form>
+                                                    <% } %>
 
                                                 </div>
                                             </div>
